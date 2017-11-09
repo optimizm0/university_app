@@ -1,6 +1,7 @@
 import * as mysql from 'mysql';
 import * as dbm from './dbModels';
 
+//generic DB controller
 export class dbController {
     pool:mysql.Pool;
     constructor(dbPool:mysql.Pool){
@@ -30,24 +31,5 @@ export class dbController {
 
     cleanInput(token:string) {
         return mysql.escape(token);
-    }
-
-    getDepartments(){
-        return new Promise<dbm.IDepartments[]>((resolve,reject) => {
-            const funcQuery = "SELECT * FROM uni_department";
-            this.pool.query(funcQuery, (err,result,fields) => {
-                err ? reject(err) : resolve(result);
-            });
-        });
-    }
-
-    getBuildings() {
-        return new Promise<dbm.IDepartments[]>((resolve,reject) => {
-            const funcQuery = "SELECT * FROM uni_building";
-            this.pool.query(funcQuery, (err,result,fields) => {
-                err ? reject(err) : resolve(result);
-            });
-        });
-    }    
-
+    }  
 }

@@ -1,5 +1,5 @@
 import * as mysql from 'mysql';
-import * as dbm from './dbModels';
+import * as dbm from '../models/dbModel';
 
 //Admin controls will go here. Like drop and reload tables, etc,etc
 export class dbController {

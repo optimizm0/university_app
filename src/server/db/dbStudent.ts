@@ -35,4 +35,50 @@ export class dbStudent {
         }
         return mysql.escape(token);
     }
+
+    getStudent(id:number){
+        const funcQuery = `
+        SELECT * FROM uni_student
+        WHERE id=${this.cleanInput(id)}
+        `;
+
+        return new Promise<APIModel.IStudentView>((resolve,reject) => {
+            this.pool.query(funcQuery, (err,result,fields) => {
+                err ? reject(err) : resolve(result);
+            });
+        });
+    }
+
+    getStudents(){
+        const funcQuery = `SELECT * FROM uni_student`;
+
+        return new Promise<dbm.IStudent[]>((resolve,reject) => {
+            this.pool.query(funcQuery, (err,result,fields) => {
+                err ? reject(err) : resolve(result);
+            });
+        });
+    }
+
+    addStudent(data:dbm.IStudent){
+        const funcQuery = `
+        INSERT INTO uni_student (firstname,lastname)
+            values(
+                ${this.cleanInput(data.firstname)}
+                ${this.cleanInput(data.lastname)}
+            );`;
+
+        return new Promise<number>((resolve,reject)=>{
+            this.pool.query(funcQuery,(err,result,fields)=> {
+                err ? reject(err) : resolve(result.insertId);
+            });
+        });
+    }
+
+    updateStudent(target: dbm.IStudent){
+
+    }
+
+    deleteStudent(target: dbm.IStudent){
+
+    }
 }
